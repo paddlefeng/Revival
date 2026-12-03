@@ -1,12 +1,12 @@
-appId: com.feng.revival
+appId: com.paddlefeng.revival
 productName: Revival
-copyright: Copyright © 2026 feng
+copyright: Copyright © 2026 paddlefeng
 directories:
   output: release
 win:
   target: nsis
   icon: public/icon.ico
-  publisherName: feng
+  publisherName: paddlefeng
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
@@ -22,8 +22,9 @@ linux:
   icon: public/icon.png
   category: Photography
 publish:
-  provider: generic
-  url: https://releases.example.com
+  provider: github
+  owner: paddlefeng
+  repo: Revival
 fileAssociations:
   - ext: jpg
     name: JPEG Image

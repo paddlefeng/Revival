@@ -209,4 +209,4 @@ Revival 采用 **平台感知（Platform-Aware）** 分层设计，同一套 Rea
 
 ---
 
-<p align="center">Made with ❤️ by feng · Revival v2.0.0</p>
+<p align="center">Made with ❤️ by paddlefeng · Revival v2.0.0</p>

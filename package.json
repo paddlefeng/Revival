@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "main": "electron/main.cjs",
-  "author": "feng",
+  "author": "paddlefeng",
   "description": "Revival - Photo Beautification Studio",
   "scripts": {
     "test": "vitest run",
@@ -15,7 +15,7 @@
     "electron": "electron .",
     "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && set VITE_DEV_SERVER_URL=http://localhost:5173 && electron .\"",
     "dist": "npm run build && electron-builder",
-    "cap:init": "npx cap init Revival com.feng.revival --web-dir dist",
+    "cap:init": "npx cap init Revival com.paddlefeng.revival --web-dir dist",
     "cap:add:android": "npx cap add android",
     "cap:sync": "npx cap sync",
     "cap:open:android": "npx cap open android",

@@ -19,8 +19,9 @@ function setupAutoUpdater() {
     return;
   }
   autoUpdater.setFeedURL({
-    provider: 'generic',
-    url: 'https://releases.example.com',
+    provider: 'github',
+    owner: 'paddlefeng',
+    repo: 'Revival',
   });
   autoUpdater.checkForUpdates();
   autoUpdater.on('checking-for-update', () => {
