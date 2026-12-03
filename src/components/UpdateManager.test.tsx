@@ -14,7 +14,6 @@ vi.mock('../platform', () => ({
   isMobile: vi.fn(() => false),
   isAndroid: vi.fn(() => false),
   isTouchDevice: vi.fn(() => false),
-  PLATFORM: 'web',
   RevivalPlatform: {} as any,
 }));
 
@@ -140,15 +139,13 @@ describe('UpdateManager', () => {
         render(<UpdateManager />);
 
         act(() => { availableCb({ version: '1.0.0' }); });
-        act(() => { progressCb({ percent: 0.5, bytesPerSecond: 1024000, total: 5000000, transferred: 2500000 }); });
+        // electron-updater 的 percent 为 0-100，50 表示 50%
+        act(() => { progressCb({ percent: 50, bytesPerSecond: 1024000, total: 5000000, transferred: 2500000 }); });
 
-        // Check the progress bar width style (stored as decimal, used directly in style width)
         const progressBar = document.querySelector('[style*="width"]') as HTMLElement;
         expect(progressBar).toBeInTheDocument();
-        expect(progressBar.style.width).toBe('0.5%');
-        // Note: progress.toFixed(0) shows "1" because stored as decimal 0.5 → toFixed(0)=1
-        // This is a source code bug - should multiply by 100
-        expect(screen.getByText(/1%/)).toBeInTheDocument();
+        expect(progressBar.style.width).toBe('50%');
+        expect(screen.getByText(/50%/)).toBeInTheDocument();
       });
 
       it('should update progress incrementally', () => {
@@ -156,17 +153,17 @@ describe('UpdateManager', () => {
 
         act(() => { availableCb({ version: '1.0.0' }); });
 
-        act(() => { progressCb({ percent: 0.25, bytesPerSecond: 500000, total: 4000000, transferred: 1000000 }); });
+        act(() => { progressCb({ percent: 25, bytesPerSecond: 500000, total: 4000000, transferred: 1000000 }); });
         const bar1 = document.querySelector('[style*="width"]') as HTMLElement;
-        expect(bar1.style.width).toBe('0.25%');
+        expect(bar1.style.width).toBe('25%');
 
-        act(() => { progressCb({ percent: 0.75, bytesPerSecond: 800000, total: 4000000, transferred: 3000000 }); });
+        act(() => { progressCb({ percent: 75, bytesPerSecond: 800000, total: 4000000, transferred: 3000000 }); });
         const bar2 = document.querySelector('[style*="width"]') as HTMLElement;
-        expect(bar2.style.width).toBe('0.75%');
+        expect(bar2.style.width).toBe('75%');
 
-        act(() => { progressCb({ percent: 1.0, bytesPerSecond: 0, total: 4000000, transferred: 4000000 }); });
+        act(() => { progressCb({ percent: 100, bytesPerSecond: 0, total: 4000000, transferred: 4000000 }); });
         const bar3 = document.querySelector('[style*="width"]') as HTMLElement;
-        expect(bar3.style.width).toBe('1%');
+        expect(bar3.style.width).toBe('100%');
       });
 
       it('should show green progress bar in ready state', () => {

@@ -94,27 +94,19 @@
 
 ## 🔍 已知问题
 
-### [BUG-001] UpdateManager 进度显示错误
-- **文件**: `src/components/UpdateManager.tsx:144`
-- **描述**: `handleProgress` 将进度存储为小数 (0-1)：
-  ```ts
-  progress: Math.round(progress.percent * 100) / 100
-  ```
-  但显示时使用 `state.progress.toFixed(0)`，小数直接 `toFixed(0)` 得到错误值（如 0.5 → "1%" 而非 "50%"）。
-- **建议修复**: 将显示改为 `{(state.progress * 100).toFixed(0)}%`，或将存储值改为 `Math.round(progress.percent * 100)`。
+### [BUG-001] UpdateManager 进度显示错误 — ✅ 已修复
+- **根因**: electron-updater 的 `download-progress.percent` 是 0-100，但原代码按 0-1 处理：存储 `Math.round(percent*100)/100`（50 → 50），显示又 `*100`（50 → 5000%），下载完成设 100 时显示 10000%。测试用 `percent: 0.5` 固化了错误假设。
+- **修复**: 存储改为 `Math.round(percent)`（0-100 整数），显示去掉 `*100` 直接用 `${state.progress}%`；测试进度值改为 50/25/75/100。
 
-### [BUG-002] platform.ts PLATFORM 常量模块级缓存
-- **文件**: `src/platform.ts:37`
-- **描述**: `PLATFORM = detectPlatform()` 在模块导入时求值并缓存。运行时无法动态切换平台（测试中需要通过 `vi.mock` 模拟）。
-- **建议**: 如果需要运行时动态检测平台，可将 `PLATFORM` 改为 getter，或使用 `isElectron()`/`isMobile()` 等函数形式。
+### [BUG-002] platform.ts PLATFORM 常量模块级缓存 — ✅ 已修复
+- **描述**: `PLATFORM = detectPlatform()` 曾在模块导入时求值并缓存，运行时无法动态切换平台。
+- **修复**: 新增 `getPlatform()` 动态检测函数供业务代码使用；`PLATFORM` 常量已移除。
 
 ## 结论
 
 全部 115 个测试通过。
 
-- 确认有 1 个源码 Bug (BUG-001)，本次测试已记录但未阻塞通过
-- 无测试代码缺陷
-- 建议在后续迭代中修复 BUG-001 和 BUG-002
+- 原有 2 个源码 Bug（BUG-001 / BUG-002）已在后续迭代中修复。
 
 ## 测试文件清单
 

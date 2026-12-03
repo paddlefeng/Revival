@@ -59,7 +59,8 @@ export function UpdateManager() {
       setState((prev) => ({
         ...prev,
         status: 'downloading',
-        progress: Math.round(progress.percent * 100) / 100,
+        // electron-updater 的 percent 已是 0-100，直接取整存储
+        progress: Math.round(progress.percent),
         bytesPerSecond: progress.bytesPerSecond,
       }));
     };
@@ -133,7 +134,7 @@ export function UpdateManager() {
               <div
                 className="h-full rounded-full transition-all duration-300 ease-out"
                 style={{
-                  width: `${(state.progress * 100)}%`,
+                  width: `${state.progress}%`,
                   background: state.status === 'ready'
                     ? 'linear-gradient(90deg, #22c55e, #16a34a)'
                     : 'linear-gradient(90deg, #06b6d4, #3b82f6)',
@@ -141,7 +142,7 @@ export function UpdateManager() {
               />
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-white/50 text-xs">{(state.progress * 100).toFixed(0)}%</span>
+              <span className="text-white/50 text-xs">{state.progress.toFixed(0)}%</span>
               {state.status === 'ready' && (
                 <button
                   onClick={handleRestart}

@@ -49,9 +49,6 @@ export function getPlatform(): RevivalPlatform {
   return detectPlatform();
 }
 
-/** 模块级缓存（旧版，仅用于向后兼容） */
-export const PLATFORM = detectPlatform();
-
 export function isElectron(): boolean {
   return detectPlatform() === 'electron';
 }

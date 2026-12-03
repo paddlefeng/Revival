@@ -38,7 +38,6 @@ vi.mock('./platform', () => ({
   isMobile: vi.fn(() => false),
   isAndroid: vi.fn(() => false),
   isTouchDevice: vi.fn(() => false),
-  PLATFORM: 'web',
   RevivalPlatform: {} as any,
 }));
 
